@@ -3,7 +3,7 @@
 export const SITE = {
   name: 'bakman',
   fullName: 'Backend Manager',
-  url: 'https://bakman.example.com', // TODO: dominio real expuesto por Cloudflare Tunnel
+  url: 'https://bakmanager.drskxll.io',
   tagline: 'Backups, cron jobs y el estado de tus servidores, sin abrir 10 terminales.',
   version: '1.0.0',
   license: 'MIT',
