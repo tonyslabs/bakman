@@ -2,7 +2,7 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-zinc-100 leading-tight">Migraciones de base de datos</h2>
+        <h2 class="font-semibold text-xl text-zinc-100 leading-tight">Migraciones</h2>
     </x-slot>
 
     <div class="py-12">
@@ -10,7 +10,7 @@
             <x-flash />
 
             <x-table.card :count="$migrations->total()">
-                <x-slot name="title">Dump → restore entre conexiones</x-slot>
+                <x-slot name="title">Historial</x-slot>
                 <x-slot name="actions">
                     <x-button-link href="{{ route('database-migrations.create') }}">+ Nueva migración</x-button-link>
                 </x-slot>
@@ -21,7 +21,7 @@
                         <x-table.th>Destino</x-table.th>
                         <x-table.th>Estado</x-table.th>
                         <x-table.th align="right">Duración</x-table.th>
-                        <x-table.th align="right">Cuándo</x-table.th>
+                        <x-table.th align="right">Fecha</x-table.th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,7 +37,7 @@
                             <x-table.detail colspan="5" variant="error">{{ $migration->error_message }}</x-table.detail>
                         @endif
                     @empty
-                        <x-table.empty colspan="5">No hay migraciones todavía.</x-table.empty>
+                        <x-table.empty colspan="5">No hay registros. <a href="{{ route('database-migrations.create') }}" class="font-medium text-red-400 hover:text-red-300 hover:underline">Nueva migración</a></x-table.empty>
                     @endforelse
                 </tbody>
             </x-table.card>

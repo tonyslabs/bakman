@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { SITE, LINKS } from '../config/site';
+import { screens } from '../config/content';
+import CopyCommand from './CopyCommand.astro';
+import Icon from './Icon.astro';
+---
+<section class="hero" id="top">
+  <div class="container">
+    <p class="badge"><span class="pulse"></span>v{SITE.version} · {SITE.license} · Docker</p>
+    <h1>{SITE.tagline}</h1>
+    <p class="lead">Una sola interfaz web para backups programados, scripts remotos, bases de datos y el estado de los servicios de tu homelab o tus servidores.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#instalacion">Instalar <Icon name="arrow" size={16} /></a>
+      <a class="btn" href={LINKS.repo} rel="noopener"><Icon name="github" size={18} /> Ver en GitHub</a>
+    </div>
+    <div class="cmd-wrap"><CopyCommand command={`docker pull ${SITE.image}`} /></div>
+    <div class="shot">
+      <Image src={screens[0].src} alt="Dashboard de bakman con el estado general de los jobs" widths={[720, 1100, 1440]} sizes="(max-width: 1120px) 100vw, 1120px" loading="eager" />
+    </div>
+  </div>
+</section>
+<style>
+  .hero { padding: 72px 0 40px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: -20% 0 auto; height: 480px; background: radial-gradient(ellipse 60% 100% at 50% 0, rgba(239,68,68,.14), transparent 70%); pointer-events: none; }
+  .container { position: relative; text-align: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px; padding: 5px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--muted); background: var(--surface); }
+  .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  h1 { font-size: clamp(32px, 5.4vw, 56px); font-weight: 700; max-width: 20ch; margin-inline: auto; letter-spacing: -.02em; text-wrap: balance; }
+  .lead { margin: 22px auto 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+  .cmd-wrap { display: flex; justify-content: center; margin-top: 20px; }
+  .shot { margin-top: 56px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 80px -20px rgba(239,68,68,.18), 0 0 0 1px rgba(255,255,255,.02); }
+  .shot { overflow-x: auto; }
+  .shot img { width: 100%; min-width: 760px; }
+</style>

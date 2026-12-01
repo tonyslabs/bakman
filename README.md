@@ -4,6 +4,16 @@
 
 Está hecho con Laravel y corre en un único contenedor Docker.
 
+## Capturas
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+![Monitor de jobs](docs/screenshots/monitor.png)
+
+![Lab](docs/screenshots/lab.png)
+
+*Capturas con datos de ejemplo.*
+
 ---
 
 ## Funciones

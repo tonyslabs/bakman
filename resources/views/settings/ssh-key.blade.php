@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-zinc-100 leading-tight">Clave SSH del Backend Manager</h2>
+        <h2 class="font-semibold text-xl text-zinc-100 leading-tight">Clave SSH</h2>
     </x-slot>
 
     <div class="py-12">

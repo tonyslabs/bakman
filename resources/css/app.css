@@ -1,3 +1,75 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-black text-zinc-200 antialiased selection:bg-red-500/30 selection:text-zinc-100;
+    }
+
+    /* Accesibilidad: foco claro por teclado sobre fondo oscuro */
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid rgb(239 68 68 / 0.85);
+        outline-offset: 2px;
+    }
+
+    /* Scrollbars oscuros discretos */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(63 63 70 / 0.7) transparent;
+    }
+
+    *::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background-color: rgb(63 63 70 / 0.7);
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background-color: rgb(113 113 122 / 0.85);
+    }
+
+    /* Evitar fondo claro del autofill del navegador en inputs oscuros */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-text-fill-color: #f4f4f5;
+        -webkit-box-shadow: 0 0 0px 1000px #09090b inset;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

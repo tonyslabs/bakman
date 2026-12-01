@@ -53,7 +53,7 @@
                         <x-table.row>
                             <x-table.td>
                                 @if (! $entry['readable'])
-                                    <span class="text-zinc-600" title="Sin permiso de lectura"><span aria-hidden="true">🔒</span> {{ $entry['name'] }}{{ $entry['is_dir'] ? '/' : '' }}</span>
+                                    <span class="text-zinc-600" title="Sin permiso de lectura">{{ $entry['name'] }}{{ $entry['is_dir'] ? '/' : '' }}</span>
                                 @elseif ($entry['is_dir'])
                                     <a href="{{ route('files.show', ['disk' => $disk, 'path' => $entry['path']]) }}" class="font-medium text-zinc-100 hover:text-red-400">
                                         <span aria-hidden="true" class="text-red-500">▸</span> {{ $entry['name'] }}/
@@ -76,7 +76,14 @@
                             </x-table.td>
                         </x-table.row>
                     @empty
-                        <x-table.empty colspan="3">{{ $readable ? 'Carpeta vacía.' : 'Sin permiso para leer esta carpeta.' }}</x-table.empty>
+                        <x-table.empty colspan="3">
+                            {{ $readable ? 'Carpeta vacía.' : 'Sin permiso para leer esta carpeta.' }}
+                            @if ($parent !== null)
+                                <a href="{{ route('files.show', ['disk' => $disk, 'path' => $parent]) }}" class="font-medium text-red-400 hover:text-red-300 hover:underline">Carpeta anterior</a>
+                            @else
+                                <a href="{{ route('storage-disks.edit', $disk) }}" class="font-medium text-red-400 hover:text-red-300 hover:underline">Editar disco</a>
+                            @endif
+                        </x-table.empty>
                     @endforelse
                 </tbody>
             </x-table.card>

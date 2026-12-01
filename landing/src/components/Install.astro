@@ -1,0 +1,59 @@
+---
+import { SITE, LINKS } from '../config/site';
+import { steps, processes, requirements } from '../config/content';
+import CopyCommand from './CopyCommand.astro';
+const raw = `https://raw.githubusercontent.com/tonyslabs/bakman/main`;
+---
+<section class="section" id="instalacion">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Empezar</p>
+      <h2>Instalación</h2>
+      <p class="lead">Un contenedor y dos archivos. La imagen está en <span class="mono">{SITE.image}</span> para amd64 y arm64.</p>
+    </div>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li><span class="n">{s.n}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>
+      ))}
+    </ol>
+    <div class="cmds">
+      <CopyCommand command="mkdir bakman && cd bakman" />
+      <CopyCommand command={`curl -fsSLO ${raw}/docker-compose.yml`} />
+      <CopyCommand command={`curl -fsSL ${raw}/deploy.env.example -o .env`} />
+      <CopyCommand command="docker compose up -d" />
+    </div>
+    <p class="note">Antes de iniciar, completa <span class="mono">APP_KEY</span>, <span class="mono">DB_*</span>, <span class="mono">REDIS_*</span> y <span class="mono">ADMIN_*</span> en el <span class="mono">.env</span>. <a href={LINKS.docs} rel="noopener">Guía completa</a>.</p>
+
+    <div class="cols">
+      <div class="box">
+        <h3>Requisitos</h3>
+        <ul>{requirements.map((r) => <li>{r}</li>)}</ul>
+      </div>
+      <div class="box">
+        <h3>Arquitectura</h3>
+        <p class="boxp">Un solo contenedor con tres procesos bajo <span class="mono">supervisord</span>.</p>
+        <ul class="proc">{processes.map((p) => <li><span class="mono pn">{p.name}</span> {p.text}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .steps { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps li { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red-soft); color: var(--red); font-weight: 700; font-size: 14px; border: 1px solid rgba(239,68,68,.25); }
+  .steps h3 { font-size: 16px; margin-bottom: 2px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .cmds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 820px; }
+  .note { color: var(--muted); font-size: 14.5px; margin: 16px 0 0; }
+  .note a { color: var(--red); text-underline-offset: 3px; }
+  .mono { font-size: .92em; color: var(--text); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+  .box { border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; background: var(--surface); }
+  .box h3 { font-size: 17px; margin-bottom: 12px; }
+  .box ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .box li { margin: 4px 0; }
+  .boxp { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+  .proc { list-style: none; padding: 0 !important; }
+  .pn { color: var(--red) !important; display: inline-block; min-width: 86px; }
+  @media (max-width: 860px) { .steps, .cols { grid-template-columns: 1fr; } }
+</style>

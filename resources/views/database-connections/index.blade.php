@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-zinc-100 leading-tight">Conexiones de base de datos</h2>
+        <h2 class="font-semibold text-xl text-zinc-100 leading-tight">Conexiones</h2>
     </x-slot>
 
     {{--
@@ -86,7 +86,7 @@
             <x-flash />
 
             <x-table.card :count="$connections->count()">
-                <x-slot name="title">Servidores MySQL / MariaDB</x-slot>
+                <x-slot name="title">Conexiones</x-slot>
                 <x-slot name="actions">
                     <x-button-link href="{{ route('database-connections.create') }}">+ Nueva conexión</x-button-link>
                 </x-slot>
@@ -146,7 +146,7 @@
                                         <x-table.action x-on:click="envOpen = false" aria-label="Cancelar">✕</x-table.action>
                                     </span>
                                     <x-table.action :href="route('database-connections.edit', $connection)">Editar</x-table.action>
-                                    <x-table.action :action="route('database-connections.destroy', $connection)" method="DELETE" confirm="¿Borrar la conexión {{ $connection->name }}?" variant="danger">Borrar</x-table.action>
+                                    <x-table.action :action="route('database-connections.destroy', $connection)" method="DELETE" confirm="¿Eliminar la conexión {{ $connection->name }}? Esta acción no se puede deshacer." variant="danger">Eliminar</x-table.action>
                                 </x-table.actions>
                             </x-table.td>
                         </x-table.row>
@@ -163,7 +163,7 @@
                     </tbody>
                 @empty
                     <tbody>
-                        <x-table.empty colspan="4">Todavía no hay conexiones.</x-table.empty>
+                        <x-table.empty colspan="4">No hay registros. <a href="{{ route('database-connections.create') }}" class="font-medium text-red-400 hover:text-red-300 hover:underline">Nueva conexión</a></x-table.empty>
                     </tbody>
                 @endforelse
             </x-table.card>

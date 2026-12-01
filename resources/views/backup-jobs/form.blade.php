@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-zinc-100 leading-tight">
-            {{ $job->exists ? 'Editar backup job' : 'Nuevo backup job' }}
+            {{ $job->exists ? 'Editar job' : 'Nuevo job' }}
         </h2>
     </x-slot>
 
@@ -12,9 +12,11 @@
                     @csrf
                     @if ($job->exists) @method('PUT') @endif
 
+                    <div class="mb-5 border-b border-zinc-800 pb-4"><h3 class="text-base font-semibold text-zinc-100">Datos</h3><p class="mt-1 text-sm text-zinc-400">Definí el nombre y el tipo de job.</p></div>
+
                     <div class="mb-4">
                         <x-input-label for="name" value="Nombre" />
-                        <x-text-input id="name" name="name" class="mt-1 block w-full" value="{{ old('name', $job->name) }}" required />
+                        <x-text-input id="name" name="name" class="mt-1 block w-full" value="{{ old('name', $job->name) }}" placeholder="respaldo-diario" required />
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
 
@@ -27,6 +29,8 @@
                         </select>
                         <x-input-error :messages="$errors->get('type')" class="mt-2" />
                     </div>
+
+                    <div class="mb-5 border-b border-zinc-800 pb-4"><h3 class="text-base font-semibold text-zinc-100">Origen</h3><p class="mt-1 text-sm text-zinc-400">Configurá el origen según el tipo de job.</p></div>
 
                     <div id="fields-target">
                         <div class="mb-4">
@@ -44,7 +48,7 @@
                     <div id="fields-file-system">
                         <div class="mb-4">
                             <x-input-label for="paths_text" value="Rutas (una por línea)" />
-                            <textarea id="paths_text" name="paths_text" rows="4" class="mt-1 block w-full bg-zinc-950 text-zinc-100 border-zinc-700 rounded-md shadow-sm focus:border-red-500 focus:ring-red-500 font-mono text-sm">{{ old('paths_text', implode("\n", $job->paths ?? [])) }}</textarea>
+                            <textarea id="paths_text" name="paths_text" rows="4" placeholder="/var/www/app" class="mt-1 block w-full bg-zinc-950 text-zinc-100 border-zinc-700 rounded-md shadow-sm focus:border-red-500 focus:ring-red-500 font-mono text-sm">{{ old('paths_text', implode("\n", $job->paths ?? [])) }}</textarea>
                             <x-input-error :messages="$errors->get('paths_text')" class="mt-2" />
                         </div>
                     </div>
@@ -57,9 +61,10 @@
                             <p class="mt-1 text-sm text-zinc-500">Corre en el target por SSH con <code>sh -c</code>. Para un venv, llama directo a su <code>.venv/bin/python</code>.</p>
                         </div>
                         <div class="mb-4">
-                            <x-input-label for="timeout_seconds" value="Tiempo máximo en segundos (vacío = {{ config('backups.script_default_timeout') }})" />
+                            <x-input-label for="timeout_seconds" value="Tiempo máximo" />
                             <x-text-input id="timeout_seconds" type="number" name="timeout_seconds" class="mt-1 block w-full" value="{{ old('timeout_seconds', $job->timeout_seconds) }}" />
                             <x-input-error :messages="$errors->get('timeout_seconds')" class="mt-2" />
+                            <p class="mt-1 text-sm text-zinc-500">En segundos; vacío usa {{ config('backups.script_default_timeout') }}.</p>
                         </div>
                     </div>
 
@@ -81,9 +86,10 @@
                             <x-input-error :messages="$errors->get('db_name')" class="mt-2" />
                         </div>
                         <div class="mb-4">
-                            <x-input-label for="tables_text" value="Tablas (una por línea, vacío = dump completo)" />
+                            <x-input-label for="tables_text" value="Tablas" />
                             <textarea id="tables_text" name="tables_text" rows="4" class="mt-1 block w-full bg-zinc-950 text-zinc-100 border-zinc-700 rounded-md shadow-sm focus:border-red-500 focus:ring-red-500 font-mono text-sm">{{ old('tables_text', implode("\n", $job->tables ?? [])) }}</textarea>
                             <x-input-error :messages="$errors->get('tables_text')" class="mt-2" />
+                            <p class="mt-1 text-sm text-zinc-500">Una por línea; vacío incluye toda la base.</p>
                         </div>
                         <div class="mb-4 flex items-center">
                             <input type="hidden" name="schema_only" value="0">
@@ -92,15 +98,20 @@
                         </div>
                     </div>
 
+                    <div class="mb-5 border-b border-zinc-800 pb-4"><h3 class="text-base font-semibold text-zinc-100">Programación</h3><p class="mt-1 text-sm text-zinc-400">Definí la frecuencia y la retención de las ejecuciones.</p></div>
+
                     <div class="mb-4">
-                        <x-input-label for="schedule_cron" value="Expresión cron (ej. 0 3 * * *; varias separadas por |)" />
+                        <x-input-label for="schedule_cron" value="Expresión cron" />
                         <x-text-input id="schedule_cron" name="schedule_cron" class="mt-1 block w-full font-mono" value="{{ old('schedule_cron', $job->schedule_cron ?? '0 3 * * *') }}" required />
                         <x-input-error :messages="$errors->get('schedule_cron')" class="mt-2" />
+                        <p class="mt-1 text-sm text-zinc-500">Ejemplo: 0 3 * * *; separá varias expresiones con |.</p>
                     </div>
 
                     <div class="mb-4">
-                        <x-input-label for="retention_count" value="Retención (últimos N, vacío = ilimitado)" />
+                        <x-input-label for="retention_count" value="Retención" />
                         <x-text-input id="retention_count" type="number" name="retention_count" class="mt-1 block w-full" value="{{ old('retention_count', $job->retention_count) }}" />
+                        <p class="mt-1 text-sm text-zinc-500">Cantidad de ejecuciones a conservar; vacío conserva todas.</p>
+                        <x-input-error :messages="$errors->get('retention_count')" class="mt-2" />
                     </div>
 
                     <div class="mb-4 flex items-center">

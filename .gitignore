@@ -28,3 +28,7 @@ Thumbs.db
 
 # Overrides locales del despliegue (red de Docker, IPs, montajes propios)
 docker-compose.override.yml
+
+# Instrucciones locales para asistentes de IA (no van al repo público)
+/CLAUDE.md
+/AGENTS.md

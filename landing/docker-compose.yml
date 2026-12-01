@@ -1,0 +1,18 @@
+# Landing de bakman para el homelab. Se expone con Cloudflare Tunnel:
+# apunta el túnel (cloudflared) a http://<host>:${LANDING_PORT:-8080} o, si cloudflared
+# está en la misma red de Docker, a http://bakman-landing:80.
+services:
+  landing:
+    build: .
+    image: bakman-landing:local
+    container_name: bakman-landing
+    restart: unless-stopped
+    ports:
+      - "${LANDING_BIND:-127.0.0.1}:${LANDING_PORT:-8080}:80"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

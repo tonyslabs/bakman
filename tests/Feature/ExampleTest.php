@@ -13,7 +13,7 @@ class ExampleTest extends TestCase
     public function test_root_sends_guests_to_login_and_users_to_the_dashboard(): void
     {
         $this->get('/')->assertRedirect();
-        $this->followingRedirects()->get('/')->assertOk()->assertSee('Log in', false);
+        $this->followingRedirects()->get('/')->assertOk()->assertSee('Entrar', false);
 
         $this->actingAs(User::factory()->create())->followingRedirects()->get('/')->assertOk()->assertSee('Dashboard');
     }

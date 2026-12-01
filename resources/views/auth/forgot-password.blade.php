@@ -1,24 +1,26 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-zinc-400">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-    </div>
+    <h1 class="mb-2 font-display text-lg font-semibold text-zinc-100">Recuperar contraseña</h1>
+    <p class="mb-5 text-sm text-zinc-400">
+        Ingresa tu correo para recibir un enlace de restablecimiento.
+    </p>
 
-    <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('password.email') }}">
+    <form method="POST" action="{{ route('password.email') }}" class="space-y-4">
         @csrf
 
-        <!-- Email Address -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <x-input-label for="email" :value="__('Correo')" />
+            <x-text-input id="email" class="mt-1.5 block w-full" type="email" name="email" :value="old('email')" required autofocus />
+            <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="flex items-center justify-between gap-3 pt-2">
+            <a class="rounded text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900" href="{{ route('login') }}">
+                Volver
+            </a>
             <x-primary-button>
-                {{ __('Email Password Reset Link') }}
+                Enviar enlace
             </x-primary-button>
         </div>
     </form>

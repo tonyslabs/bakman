@@ -1,26 +1,24 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-zinc-400">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-    </div>
+    <h1 class="mb-2 font-display text-lg font-semibold text-zinc-100">Confirmar contraseña</h1>
+    <p class="mb-5 text-sm text-zinc-400">
+        Confirma tu contraseña para continuar.
+    </p>
 
-    <form method="POST" action="{{ route('password.confirm') }}">
+    <form method="POST" action="{{ route('password.confirm') }}" class="space-y-4">
         @csrf
 
-        <!-- Password -->
         <div>
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
+            <x-input-label for="password" :value="__('Contraseña')" />
+            <x-text-input id="password" class="mt-1.5 block w-full"
                             type="password"
                             name="password"
                             required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            <x-input-error :messages="$errors->get('password')" class="mt-1.5" />
         </div>
 
-        <div class="flex justify-end mt-4">
+        <div class="flex justify-end pt-2">
             <x-primary-button>
-                {{ __('Confirm') }}
+                Confirmar
             </x-primary-button>
         </div>
     </form>

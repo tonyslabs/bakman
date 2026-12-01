@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { screens as all } from '../config/content';
+// La captura del dashboard ya se muestra en el hero.
+const screens = all.slice(1);
+---
+<section class="section" id="capturas">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Interfaz</p>
+      <h2>Capturas</h2>
+      <p class="lead">Tema oscuro, datos claros y las acciones donde las esperas.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Capturas">
+      {screens.map((s, i) => (
+        <button type="button" role="tab" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={s.id}>{s.label}</button>
+      ))}
+    </div>
+    {screens.map((s, i) => (
+      <figure class="panel" role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} hidden={i !== 0}>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <Image src={s.src} alt={`Pantalla ${s.label} de bakman`} widths={[720, 1100, 1440]} sizes="(max-width: 1120px) 100vw, 1120px" loading="lazy" />
+        </div>
+        <figcaption>{s.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  const panels = document.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+  function select(id: string) {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+    panels.forEach((p) => { p.hidden = p.id !== `panel-${id}`; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t.dataset.tab!));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); select(next.dataset.tab!);
+    });
+  });
+</script>
+<style>
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-bottom: 20px; }
+  .tabs button { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: transparent; border: 0; padding: 7px 16px; border-radius: 7px; cursor: pointer; }
+  .tabs button:hover { color: var(--text-strong); }
+  .tabs button[aria-selected='true'] { background: var(--card); color: var(--text-strong); box-shadow: inset 0 0 0 1px var(--border); }
+  .panel { margin: 0; }
+  .frame { border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; background: var(--surface); }
+  .frame img { min-width: 760px; }
+  .bar { min-width: 760px; }
+  .bar { display: flex; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--border-soft); background: var(--bg); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); }
+  figcaption { margin-top: 14px; color: var(--muted); font-size: 15px; }
+</style>

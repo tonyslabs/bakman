@@ -10,19 +10,19 @@
             <x-flash />
 
             <x-table.card :count="$syncs->total()">
-                <x-slot name="title">Sincronizaciones desde Comparar</x-slot>
+                <x-slot name="title">Historial</x-slot>
                 <x-slot name="actions">
-                    <a href="{{ route('database-diff.create') }}" class="text-xs font-medium text-zinc-400 hover:text-zinc-100">← Comparar bases de datos</a>
+                    <a href="{{ route('database-diff.create') }}" class="text-xs font-medium text-zinc-400 hover:text-zinc-100">← Comparar</a>
                 </x-slot>
 
                 <thead>
                     <tr>
                         <x-table.th>Sección</x-table.th>
-                        <x-table.th>Fuente</x-table.th>
+                        <x-table.th>Origen</x-table.th>
                         <x-table.th>Destino</x-table.th>
                         <x-table.th>Estado</x-table.th>
                         <x-table.th align="right">Duración</x-table.th>
-                        <x-table.th align="right">Cuándo</x-table.th>
+                        <x-table.th align="right">Fecha</x-table.th>
                     </tr>
                 </thead>
                 <tbody>
@@ -47,7 +47,7 @@
                             <x-table.detail colspan="6">{{ implode("\n", $sync->summary) }}</x-table.detail>
                         @endif
                     @empty
-                        <x-table.empty colspan="6">No hay sincronizaciones todavía.</x-table.empty>
+                        <x-table.empty colspan="6">No hay registros. <a href="{{ route('database-diff.create') }}" class="font-medium text-red-400 hover:text-red-300 hover:underline">Comparar</a></x-table.empty>
                     @endforelse
                 </tbody>
             </x-table.card>

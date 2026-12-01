@@ -1,0 +1,68 @@
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/doto';
+
+/* Tokens: mismos colores que la app (zinc + rojo sobre negro). */
+:root {
+  --bg: #000;
+  --surface: #0c0c0e;
+  --card: #18181b;
+  --border: #27272a;
+  --border-soft: #1f1f23;
+  --text: #e4e4e7;
+  --text-strong: #fafafa;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  --red: #ef4444;
+  --red-strong: #dc2626;
+  --red-soft: rgba(239, 68, 68, 0.12);
+  --green: #34d399;
+  --radius: 12px;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Doto Variable', var(--font-sans);
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --max: 1120px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+::selection { background: rgba(239, 68, 68, 0.35); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: min(100% - 32px, var(--max)); margin-inline: auto; }
+.section { padding: 88px 0; }
+.section + .section { border-top: 1px solid var(--border-soft); }
+.eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); font-weight: 600; margin: 0 0 12px; }
+h1, h2, h3 { color: var(--text-strong); margin: 0; line-height: 1.15; }
+h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: 0.01em; }
+.lead { color: var(--muted); font-size: 18px; max-width: 60ch; margin: 14px 0 0; }
+.section-head { margin-bottom: 40px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+  text-decoration: none; border: 1px solid var(--border); background: transparent; color: var(--text);
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.btn:hover { background: var(--card); border-color: #3f3f46; }
+.btn-primary { background: var(--red-strong); border-color: var(--red-strong); color: #fff; }
+.btn-primary:hover { background: var(--red); border-color: var(--red); }
+
+code, pre { font-family: var(--font-mono); }
+.mono { font-family: var(--font-mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media (max-width: 640px) { .section { padding: 64px 0; } }

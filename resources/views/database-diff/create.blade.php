@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-zinc-100 leading-tight">Comparar bases de datos</h2>
+        <h2 class="font-semibold text-xl text-zinc-100 leading-tight">Comparar bases</h2>
     </x-slot>
 
     <div class="py-12">
@@ -29,13 +29,14 @@
                             </div>
 
                             <div class="mb-4">
-                                <x-input-label for="connection_a_id" value="Instancia" />
+                                <x-input-label for="connection_a_id" value="Conexión" />
                                 <select id="connection_a_id" name="connection_a_id" x-model="a.connectionId" @change="loadDatabases('a')" class="mt-1 block w-full bg-zinc-950 text-zinc-100 border-zinc-700 rounded-md shadow-sm focus:border-red-500 focus:ring-red-500" required>
                                     <option value="">—</option>
                                     @foreach ($connections as $connection)
                                         <option value="{{ $connection->id }}">{{ $connection->name }} ({{ $connection->host }})</option>
                                     @endforeach
                                 </select>
+                                <x-input-error :messages="$errors->get('connection_a_id')" class="mt-2" />
                             </div>
 
                             <div>
@@ -46,6 +47,7 @@
                                         <option :value="db" x-text="db"></option>
                                     </template>
                                 </select>
+                                <x-input-error :messages="$errors->get('db_a')" class="mt-2" />
 
                                 <div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500" x-show="a.loading" x-cloak>
                                     <svg class="h-3.5 w-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -87,13 +89,14 @@
                             </div>
 
                             <div class="mb-4">
-                                <x-input-label for="connection_b_id" value="Instancia" />
+                                <x-input-label for="connection_b_id" value="Conexión" />
                                 <select id="connection_b_id" name="connection_b_id" x-model="b.connectionId" @change="loadDatabases('b')" class="mt-1 block w-full bg-zinc-950 text-zinc-100 border-zinc-700 rounded-md shadow-sm focus:border-red-500 focus:ring-red-500" required>
                                     <option value="">—</option>
                                     @foreach ($connections as $connection)
                                         <option value="{{ $connection->id }}">{{ $connection->name }} ({{ $connection->host }})</option>
                                     @endforeach
                                 </select>
+                                <x-input-error :messages="$errors->get('connection_b_id')" class="mt-2" />
                             </div>
 
                             <div>
@@ -104,6 +107,7 @@
                                         <option :value="db" x-text="db"></option>
                                     </template>
                                 </select>
+                                <x-input-error :messages="$errors->get('db_b')" class="mt-2" />
 
                                 <div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500" x-show="b.loading" x-cloak>
                                     <svg class="h-3.5 w-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -126,13 +130,14 @@
 
                     <div class="mt-6 bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
                         <div class="flex items-center justify-between mb-4">
-                            <h3 class="font-display tracking-wide text-zinc-100">Qué comparar</h3>
+                            <h3 class="font-display tracking-wide text-zinc-100">Contenido</h3>
                             <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
                                 <input type="checkbox" :checked="allSelected" @change="toggleAll($event.target.checked)" class="rounded border-zinc-700 bg-zinc-950 text-red-600 focus:ring-red-500 focus:ring-offset-zinc-900">
                                 Todo
                             </label>
                         </div>
 
+                        <p class="mb-3 text-sm text-zinc-400">Seleccioná los elementos que querés comparar.</p>
                         <div class="flex flex-wrap gap-2">
                             <template x-for="option in sectionOptions" :key="option.value">
                                 <label
@@ -145,7 +150,8 @@
                             </template>
                         </div>
 
-                        <p class="mt-3 text-xs text-red-400" x-show="sections.length === 0" x-cloak>Elegí al menos una opción para comparar.</p>
+                        <x-input-error :messages="$errors->get('sections')" class="mt-2" />
+                        <p class="mt-3 text-xs text-red-400" x-show="sections.length === 0" x-cloak>Seleccioná al menos una opción.</p>
                     </div>
                 </form>
             @endif
@@ -156,8 +162,8 @@
     <script>
         function databaseDiffForm() {
             return {
-                a: { connectionId: '', db: '', databases: [], loading: false, error: null },
-                b: { connectionId: '', db: '', databases: [], loading: false, error: null },
+                a: { connectionId: @js(old('connection_a_id', '')), db: '', databases: [], loading: false, error: null },
+                b: { connectionId: @js(old('connection_b_id', '')), db: '', databases: [], loading: false, error: null },
                 sectionOptions: [
                     { value: 'tables', label: 'Tablas' },
                     { value: 'views', label: 'Vistas' },
@@ -165,7 +171,11 @@
                     { value: 'functions', label: 'Funciones' },
                     { value: 'data', label: 'Datos' },
                 ],
-                sections: ['tables', 'views', 'procedures', 'functions', 'data'],
+                sections: @js(old('sections', ['tables', 'views', 'procedures', 'functions', 'data'])),
+                init() {
+                    if (this.a.connectionId) this.loadDatabases('a', @js(old('db_a', '')));
+                    if (this.b.connectionId) this.loadDatabases('b', @js(old('db_b', '')));
+                },
                 get allSelected() {
                     return this.sections.length === this.sectionOptions.length;
                 },
@@ -183,7 +193,7 @@
                         didOpen: () => Swal.showLoading(),
                     });
                 },
-                loadDatabases(side) {
+                loadDatabases(side, selectedDb = '') {
                     const state = this[side];
                     state.db = '';
                     state.databases = [];
@@ -205,6 +215,7 @@
                         .then(data => {
                             if (data.success) {
                                 state.databases = data.databases;
+                                if (state.databases.includes(selectedDb)) state.db = selectedDb;
                             } else {
                                 state.error = data.message || 'No se pudo conectar.';
                             }

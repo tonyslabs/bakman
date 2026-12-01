@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+const { command } = Astro.props;
+---
+<div class="cmd">
+  <code><span class="prompt">$</span> {command}</code>
+  <button type="button" data-copy={command} aria-label="Copiar comando">
+    <span class="i-copy"><Icon name="copy" size={16} /></span>
+    <span class="i-ok"><Icon name="check" size={16} /></span>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.classList.add('done');
+        setTimeout(() => btn.classList.remove('done'), 1600);
+      } catch { /* sin permiso de portapapeles: el texto sigue visible para copiarlo a mano */ }
+    });
+  });
+</script>
+<style>
+  .cmd { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 10px 10px 16px; max-width: 100%; }
+  code { min-width: 0; font-size: 14px; color: var(--text-strong); overflow-x: auto; white-space: nowrap; }
+  .prompt { color: var(--red); user-select: none; }
+  button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; }
+  button:hover { color: var(--text-strong); background: var(--surface); }
+  .i-ok { display: none; color: var(--green); }
+  button.done .i-copy { display: none; }
+  button.done .i-ok { display: block; }
+</style>

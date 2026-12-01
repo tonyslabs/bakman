@@ -8,7 +8,7 @@
             <x-flash />
 
             <x-table.card :count="$jobs->count()">
-                <x-slot name="title">Backups y scripts programados</x-slot>
+                <x-slot name="title">Jobs</x-slot>
                 <x-slot name="actions">
                     <x-button-link href="{{ route('backup-jobs.create') }}">+ Nuevo job</x-button-link>
                 </x-slot>
@@ -49,12 +49,12 @@
                                     <x-table.action :action="route('backup-jobs.run', $job)" variant="primary">Ejecutar</x-table.action>
                                     <x-table.action :href="route('backup-jobs.runs', $job)">Historial</x-table.action>
                                     <x-table.action :href="route('backup-jobs.edit', $job)">Editar</x-table.action>
-                                    <x-table.action :action="route('backup-jobs.destroy', $job)" method="DELETE" confirm="¿Borrar el job {{ $job->name }}?" variant="danger">Borrar</x-table.action>
+                                    <x-table.action :action="route('backup-jobs.destroy', $job)" method="DELETE" confirm="¿Eliminar el job {{ $job->name }}? Esta acción no se puede deshacer." variant="danger">Eliminar</x-table.action>
                                 </x-table.actions>
                             </x-table.td>
                         </x-table.row>
                     @empty
-                        <x-table.empty colspan="5">Todavía no hay jobs.</x-table.empty>
+                        <x-table.empty colspan="5">No hay registros. <a href="{{ route('backup-jobs.create') }}" class="font-medium text-red-400 hover:text-red-300 hover:underline">Nuevo job</a></x-table.empty>
                     @endforelse
                 </tbody>
             </x-table.card>

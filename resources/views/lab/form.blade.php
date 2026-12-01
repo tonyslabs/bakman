@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-zinc-100 leading-tight">
-            {{ $project->exists ? 'Editar proyecto' : 'Nuevo proyecto' }} · {{ $moduleLabel }}
+            {{ $project->exists ? 'Editar proyecto' : 'Nuevo proyecto' }}
         </h2>
     </x-slot>
 
@@ -11,6 +11,8 @@
                 <form method="POST" action="{{ $project->exists ? route('lab.projects.update', $project) : route('lab.projects.store', $module) }}">
                     @csrf
                     @if ($project->exists) @method('PUT') @endif
+
+                    <div class="mb-5 border-b border-zinc-800 pb-4"><h3 class="text-base font-semibold text-zinc-100">Datos</h3><p class="mt-1 text-sm text-zinc-400">Identificá el servicio en {{ $moduleLabel }} y su sección.</p></div>
 
                     <div class="mb-4">
                         <x-input-label for="name" value="Nombre" />
@@ -29,6 +31,8 @@
                         <x-input-error :messages="$errors->get('section')" class="mt-2" />
                     </div>
 
+                    <div class="mb-5 border-b border-zinc-800 pb-4"><h3 class="text-base font-semibold text-zinc-100">Dirección</h3><p class="mt-1 text-sm text-zinc-400">Configurá la dirección del servicio.</p></div>
+
                     <div class="grid grid-cols-3 gap-4 mb-4">
                         <div>
                             <x-input-label for="scheme" value="Esquema" />
@@ -37,6 +41,7 @@
                                     <option value="{{ $scheme }}" @selected(old('scheme', $project->scheme) === $scheme)>{{ $scheme }}</option>
                                 @endforeach
                             </select>
+                            <x-input-error :messages="$errors->get('scheme')" class="mt-2" />
                         </div>
                         <div class="col-span-2">
                             <x-input-label for="host" value="Host (IP tailnet o hostname)" />
@@ -61,6 +66,7 @@
                     <div class="mb-6">
                         <x-input-label for="description" value="Descripción" />
                         <textarea id="description" name="description" rows="3" class="mt-1 block w-full bg-zinc-950 text-zinc-100 border-zinc-700 rounded-md shadow-sm focus:border-red-500 focus:ring-red-500">{{ old('description', $project->description) }}</textarea>
+                        <x-input-error :messages="$errors->get('description')" class="mt-2" />
                     </div>
 
                     @if ($module === 'homelab')

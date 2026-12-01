@@ -12,15 +12,19 @@
                     @csrf
                     @if ($target->exists) @method('PUT') @endif
 
+                    <div class="mb-5 border-b border-zinc-800 pb-4"><h3 class="text-base font-semibold text-zinc-100">Datos</h3><p class="mt-1 text-sm text-zinc-400">Identificá el equipo remoto.</p></div>
+
                     <div class="mb-4">
                         <x-input-label for="name" value="Nombre" />
-                        <x-text-input id="name" name="name" class="mt-1 block w-full" value="{{ old('name', $target->name) }}" required />
+                        <x-text-input id="name" name="name" class="mt-1 block w-full" value="{{ old('name', $target->name) }}" placeholder="servidor-principal" required />
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
 
+                    <div class="mb-5 border-b border-zinc-800 pb-4"><h3 class="text-base font-semibold text-zinc-100">Acceso SSH</h3><p class="mt-1 text-sm text-zinc-400">Indicá la dirección y el usuario del equipo.</p></div>
+
                     <div class="mb-4">
                         <x-input-label for="hostname" value="Host (IP tailnet)" />
-                        <x-text-input id="hostname" name="hostname" class="mt-1 block w-full" value="{{ old('hostname', $target->hostname) }}" required />
+                        <x-text-input id="hostname" name="hostname" class="mt-1 block w-full" value="{{ old('hostname', $target->hostname) }}" placeholder="192.168.1.10" required />
                         <x-input-error :messages="$errors->get('hostname')" class="mt-2" />
                     </div>
 
@@ -39,6 +43,7 @@
                     <div class="mb-4">
                         <x-input-label for="notes" value="Notas" />
                         <textarea id="notes" name="notes" class="mt-1 block w-full bg-zinc-950 text-zinc-100 border-zinc-700 rounded-md shadow-sm focus:border-red-500 focus:ring-red-500">{{ old('notes', $target->notes) }}</textarea>
+                        <x-input-error :messages="$errors->get('notes')" class="mt-2" />
                     </div>
 
                     <div class="flex items-center gap-4">

@@ -1,0 +1,27 @@
+---
+import { SITE, LINKS } from '../config/site';
+---
+<footer class="foot">
+  <div class="container in">
+    <div>
+      <span class="brand">BACKEND<span class="sep">·</span>MANAGER</span>
+      <p>Licencia {SITE.license} · v{SITE.version}</p>
+    </div>
+    <nav aria-label="Enlaces">
+      <a href={LINKS.repo} rel="noopener">GitHub</a>
+      <a href={LINKS.releases} rel="noopener">Releases</a>
+      <a href={LINKS.changelog} rel="noopener">Changelog</a>
+      <a href={LINKS.issues} rel="noopener">Issues</a>
+    </nav>
+  </div>
+</footer>
+<style>
+  .foot { border-top: 1px solid var(--border-soft); padding: 36px 0 48px; margin-top: 24px; }
+  .in { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .brand { font-family: var(--font-display); letter-spacing: .04em; color: var(--text-strong); }
+  .sep { color: var(--red); }
+  p { margin: 6px 0 0; color: var(--dim); font-size: 14px; }
+  nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--text-strong); }
+</style>

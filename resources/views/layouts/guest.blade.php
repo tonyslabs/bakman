@@ -15,31 +15,42 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
-        <script>
-            tailwind = { config: {
-                darkMode: 'class',
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Figtree', 'ui-sans-serif', 'system-ui'],
-                            display: ['Doto', 'ui-sans-serif', 'system-ui'],
+        <!-- Styles & Scripts -->
+        @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+            @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @else
+            <script>
+                tailwind = { config: {
+                    darkMode: 'class',
+                    theme: {
+                        extend: {
+                            fontFamily: {
+                                sans: ['Figtree', 'ui-sans-serif', 'system-ui'],
+                                display: ['Doto', 'ui-sans-serif', 'system-ui'],
+                            },
                         },
                     },
-                },
-            } };
-        </script>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+                } };
+            </script>
+            <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+            <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+            <style>
+                html{color-scheme:dark}
+                body{background-color:#050507;color:#e4e4e7}
+                ::selection{background-color:rgba(239,68,68,.3);color:#fef2f2}
+                [x-cloak]{display:none!important}
+                input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:#f4f4f5;-webkit-box-shadow:0 0 0 1000px #09090b inset;transition:background-color 5000s ease-in-out 0s}
+            </style>
+        @endif
     </head>
-    <body class="font-sans text-zinc-200 antialiased">
-        <div class="flex min-h-screen flex-col items-center bg-black pt-6 sm:justify-center sm:pt-0">
-            <div class="flex items-center gap-2">
-                <span class="h-2.5 w-2.5 rounded-full bg-red-500"></span>
+    <body class="font-sans text-zinc-200 antialiased bg-[#050507] selection:bg-red-500/30 selection:text-red-100">
+        <div class="relative flex min-h-screen flex-col items-center justify-center px-4 py-10 bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.08),transparent_55%)]">
+            <a href="/" class="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/70">
+                <span class="h-2.5 w-2.5 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.65)]" aria-hidden="true"></span>
                 <span class="font-display text-2xl tracking-wide text-zinc-100">BACKEND<span class="text-red-500">·</span>MANAGER</span>
-            </div>
+            </a>
 
-            <div class="mt-6 w-full overflow-hidden border border-zinc-800 bg-zinc-950 px-6 py-4 shadow-md sm:max-w-md sm:rounded-lg">
+            <div class="mt-7 w-full max-w-md overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/80 px-6 py-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04),0_20px_50px_-12px_rgba(0,0,0,0.75)] sm:px-7 sm:py-7">
                 {{ $slot }}
             </div>
         </div>

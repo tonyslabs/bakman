@@ -8,8 +8,7 @@
             <x-flash class="mb-0" />
 
             <p class="text-sm text-zinc-400">
-                Lo que pongas aquí manda sobre el <code>.env</code> y no hace falta reiniciar el contenedor.
-                Si dejas un campo vacío, bakman usa el valor del <code>.env</code> o el de fábrica (se ve en gris dentro del campo).
+                Los valores guardados reemplazan los del <code>.env</code>; dejá un campo vacío para usar su valor predeterminado.
             </p>
 
             <form method="POST" action="{{ route('settings.update') }}" class="space-y-6">
@@ -61,7 +60,7 @@
                     </section>
                 @endforeach
 
-                <x-primary-button>Guardar ajustes</x-primary-button>
+                <x-primary-button>Guardar</x-primary-button>
             </form>
         </div>
     </div>

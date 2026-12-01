@@ -10,7 +10,7 @@
             <x-flash />
 
             <x-table.card :count="$runs->total().' ejecuciones'">
-                <x-slot name="title">{{ $job->type === 'script' ? 'Ejecuciones del script' : 'Backups generados' }}</x-slot>
+                <x-slot name="title">Ejecuciones</x-slot>
                 <x-slot name="actions">
                     <x-table.action :href="route('monitor')">← Monitor</x-table.action>
                     <x-table.action :action="route('backup-jobs.run', $job)" variant="primary">Ejecutar ahora</x-table.action>
@@ -47,7 +47,7 @@
                             <x-table.detail colspan="5" variant="error">{{ $run->error_message }}</x-table.detail>
                         @endif
                     @empty
-                        <x-table.empty colspan="5">Este job todavía no se ha ejecutado.</x-table.empty>
+                        <x-table.empty colspan="5">No hay ejecuciones. <a href="{{ route('backup-jobs.index') }}" class="font-medium text-red-400 hover:text-red-300 hover:underline">Ver jobs</a></x-table.empty>
                     @endforelse
                 </tbody>
             </x-table.card>

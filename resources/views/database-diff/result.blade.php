@@ -1,15 +1,16 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-zinc-100 leading-tight">
-            Comparación: {{ $connectionA->name }}/{{ $dbA }} vs {{ $connectionB->name }}/{{ $dbB }}
+            Comparación
         </h2>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-6xl mx-auto sm:px-6 lg:px-8 space-y-6">
+            <p class="text-sm text-zinc-400">{{ $connectionA->name }}/{{ $dbA }} → {{ $connectionB->name }}/{{ $dbB }}</p>
             <div class="mb-4 flex items-center justify-between">
                 <a href="{{ route('database-diff.create') }}" class="text-red-500 hover:underline">&laquo; Nueva comparación</a>
-                <a href="{{ route('database-diff-syncs.index') }}" class="text-zinc-400 hover:underline text-sm">Historial de sincronizaciones</a>
+                <a href="{{ route('database-diff-syncs.index') }}" class="text-zinc-400 hover:underline text-sm">Historial</a>
             </div>
 
             @if (isset($result['tables']))
@@ -44,7 +45,7 @@
                             <thead>
                                 <tr>
                                     <x-table.th>Tabla</x-table.th>
-                                    <x-table.th>Diferencias de columnas</x-table.th>
+                                    <x-table.th>Columnas</x-table.th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -164,7 +165,7 @@
                 html: `Vas a igualar <b>${destLabel}</b> según <b>${sourceLabel}</b>.<br>Esto puede borrar o sobreescribir datos en el destino.`,
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonText: 'Sí, continuar',
+                confirmButtonText: 'Sincronizar',
                 cancelButtonText: 'Cancelar',
                 confirmButtonColor: '#dc2626',
                 cancelButtonColor: '#3f3f46',

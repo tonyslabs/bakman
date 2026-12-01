@@ -1,0 +1,32 @@
+---
+import { features } from '../config/content';
+import Icon from './Icon.astro';
+---
+<section class="section" id="funciones">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Qué hace</p>
+      <h2>Funciones</h2>
+      <p class="lead">Lo necesario para operar backups y servicios, sin agentes ni configuración compleja.</p>
+    </div>
+    <ul class="grid">
+      {features.map((f) => (
+        <li class="card">
+          <span class="ico"><Icon name={f.icon} /></span>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: #3f3f46; transform: translateY(-2px); }
+  .ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; background: var(--red-soft); color: var(--red); border: 1px solid rgba(239,68,68,.25); margin-bottom: 16px; }
+  h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
