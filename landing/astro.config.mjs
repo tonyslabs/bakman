@@ -7,5 +7,7 @@ export default defineConfig({
   output: 'static',
   compressHTML: true,
   build: { inlineStylesheets: 'auto' },
+  // Sin fuentes/imágenes incrustadas como data: URI, para poder mantener font-src 'self' en la CSP de nginx.
+  vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
 });
