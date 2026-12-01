@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.1.0] - 2026-12-01
+
+### Cambia
+- Rediseño de la interfaz: títulos cortos y neutros, tema oscuro unificado y tipografía propia, sobre la misma base visual.
+- Capturas de pantalla en el README.
+
+### Añade
+- Landing estática independiente en `landing/` (Astro), con su propio Dockerfile y workflow.
+
 ## [1.0.0] - 2026-11-27
 
 Primera versión pública.
@@ -17,4 +26,5 @@ Primera versión pública.
 - API v1 con Sanctum (dashboard, jobs, runs y logs).
 - Imagen Docker `ghcr.io/tonyslabs/bakman` (`linux/amd64`, `linux/arm64`) y `docker-compose.yml` genérico: usa tu propia MariaDB/MySQL y Redis.
 
+[1.1.0]: https://github.com/tonyslabs/bakman/releases/tag/v1.1.0
 [1.0.0]: https://github.com/tonyslabs/bakman/releases/tag/v1.0.0
