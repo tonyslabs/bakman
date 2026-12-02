@@ -24,7 +24,7 @@
                     @forelse ($targets as $target)
                         <x-table.row>
                             <x-table.td strong>{{ $target->name }}</x-table.td>
-                            <x-table.td mono>{{ $target->ssh_user }}@{{ $target->hostname }}<span class="text-zinc-500">:{{ $target->ssh_port }}</span></x-table.td>
+                            <x-table.td mono>{{ $target->ssh_user.'@'.$target->hostname }}<span class="text-zinc-500">:{{ $target->ssh_port }}</span></x-table.td>
                             <x-table.td>
                                 <x-table.actions>
                                     <x-table.action :href="route('targets.edit', $target)">Editar</x-table.action>

@@ -5,7 +5,7 @@ export const SITE = {
   fullName: 'Backend Manager',
   url: 'https://bakmanager.drskxll.io',
   tagline: 'Backups, cron jobs y el estado de tus servidores, sin abrir 10 terminales.',
-  version: '1.2.0',
+  version: '1.2.1',
   license: 'MIT',
   repo: 'https://github.com/tonyslabs/bakman',
   image: 'ghcr.io/tonyslabs/bakman',
