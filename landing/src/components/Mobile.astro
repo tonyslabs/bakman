@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { mobileScreens } from '../config/content';
+import { APP, LINKS } from '../config/site';
+import Icon from './Icon.astro';
+---
+<section class="section" id="movil">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">App móvil</p>
+      <h2>Tus backups en el bolsillo</h2>
+      <p class="lead">Dashboard, monitor y detalle de cada job desde el teléfono. Consulta el estado, revisa el historial y lanza un job a mano.</p>
+    </div>
+    <div class="download">
+      <a class="btn btn-primary" href={LINKS.apk} rel="noopener"><Icon name="download" size={18} />Descargar APK · v{APP.version}</a>
+      <p>Para Android. Al instalarlo, Android pedirá permitir apps de orígenes desconocidos. La app se conecta a tu propio servidor bakman.</p>
+    </div>
+    <div class="phones">
+      {mobileScreens.map((s) => (
+        <figure>
+          <div class="phone">
+            <Image src={s.src} alt={`Pantalla ${s.label} de la app móvil de bakman`} widths={[320, 540]} sizes="(max-width: 700px) 70vw, 300px" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>{s.label}</strong>
+            <span>{s.caption}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .download { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin: -8px 0 40px; }
+  .download p { margin: 0; color: var(--muted); font-size: 14px; max-width: 52ch; }
+  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; gap: 32px; }
+  figure { margin: 0; }
+  .phone { border: 1px solid var(--border); border-radius: 30px; padding: 8px; background: var(--surface); }
+  .phone :global(img) { display: block; width: 100%; height: auto; border-radius: 22px; }
+  figcaption { margin-top: 14px; display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
+  figcaption strong { color: var(--text-strong); font-weight: 600; font-size: 15px; }
+  @media (max-width: 900px) {
+    .phones { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(220px, 70%); justify-content: start; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    figure { scroll-snap-align: center; }
+  }
+</style>

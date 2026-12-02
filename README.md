@@ -14,6 +14,10 @@ Está hecho con Laravel y corre en un único contenedor Docker.
 
 *Capturas con datos de ejemplo.*
 
+### App móvil (Android)
+
+Dashboard, monitor y detalle de cada job desde el teléfono, con historial, ejecución manual y log de los scripts. Descarga el APK desde el [último release](https://github.com/tonyslabs/bakman/releases/latest) e indica la dirección de tu servidor bakman al iniciar sesión (si solo se ve por VPN, activa la VPN en el teléfono).
+
 ---
 
 ## Funciones

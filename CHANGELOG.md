@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.2.0] - 2026-12-02
+
+### Añade
+- Ícono propio (una B y una M en matriz de puntos, con el punto rojo de la marca) como favicon de la web (`favicon.svg`, `favicon.ico`, `apple-touch-icon`) y de la landing.
+- App móvil para Android, descargable como APK desde este release (`bakman-1.2.0.apk`): dashboard, monitor, detalle de cada job con historial y ejecución manual, y log de los scripts. Se conecta a tu propio servidor bakman por la API v1.
+- La landing muestra capturas de la web (dashboard, monitor, jobs, bases de datos, almacenamiento y lab) y de la app móvil, con el botón de descarga del APK.
+
+### Cambia
+- Capturas del README actualizadas.
+
 ## [1.1.0] - 2026-12-01
 
 ### Cambia
@@ -26,5 +36,6 @@ Primera versión pública.
 - API v1 con Sanctum (dashboard, jobs, runs y logs).
 - Imagen Docker `ghcr.io/tonyslabs/bakman` (`linux/amd64`, `linux/arm64`) y `docker-compose.yml` genérico: usa tu propia MariaDB/MySQL y Redis.
 
+[1.2.0]: https://github.com/tonyslabs/bakman/releases/tag/v1.2.0
 [1.1.0]: https://github.com/tonyslabs/bakman/releases/tag/v1.1.0
 [1.0.0]: https://github.com/tonyslabs/bakman/releases/tag/v1.0.0
