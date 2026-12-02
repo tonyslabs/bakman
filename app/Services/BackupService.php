@@ -66,7 +66,8 @@ class BackupService
         $outputPath = $dir.'/'.$this->fileName($job, 'tar.gz');
 
         $remotePaths = $paths->map(fn ($p) => escapeshellarg($p))->implode(' ');
-        $remoteCommand = "tar czf - {$remotePaths} 2>/dev/null";
+        // El stderr de tar viaja por el ssh hasta aquí: si falla, es lo que explica por qué.
+        $remoteCommand = "tar czf - {$remotePaths}";
 
         $sshCommand = $this->sshCommand($target, $remoteCommand);
 
@@ -82,7 +83,7 @@ class BackupService
 
         if (! $process->isSuccessful()) {
             @unlink($outputPath);
-            throw new \RuntimeException('ssh/tar falló: '.$process->getErrorOutput());
+            throw new \RuntimeException(self::tarFailureMessage((int) $process->getExitCode(), $process->getErrorOutput()));
         }
 
         if (! file_exists($outputPath) || filesize($outputPath) === 0) {
@@ -136,6 +137,30 @@ class BackupService
         }
 
         return $logPath;
+    }
+
+    /**
+     * Mensaje de un tar/ssh fallido a partir de su código y su stderr, sin el ruido que
+     * aparece también cuando todo sale bien (la `/` inicial que tar quita, el aviso de
+     * "known hosts" de ssh). Pocas líneas y con tope, para que quepa en el run.
+     */
+    public static function tarFailureMessage(int $code, string $stderr): string
+    {
+        $lines = collect(preg_split('/\R/', $stderr) ?: [])
+            ->map(fn ($l) => trim($l))
+            ->filter()
+            ->reject(fn ($l) => preg_match("/Removing leading|Eliminando la .\/. inicial|Permanently added/u", $l))
+            ->unique()
+            ->values();
+
+        $detail = $lines->take(5)->implode(' | ');
+        if ($lines->count() > 5) {
+            $detail .= ' | … (+'.($lines->count() - 5).' líneas)';
+        }
+
+        $reason = $code === 255 ? 'Falló la conexión SSH' : "tar salió con código {$code}";
+
+        return 'ssh/tar falló: '.$reason.($detail !== '' ? ': '.Str::limit($detail, 1000) : ' (sin mensaje de error)');
     }
 
     private function sshCommand(Target $target, string $remoteCommand): array

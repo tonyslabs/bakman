@@ -2,6 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.2.2] - 2026-12-02
+
+### Corrige
+- Los backups de archivos y sistema que fallaban mostraban solo "ssh/tar falló:" sin motivo, porque el stderr de `tar` se descartaba en el servidor. Ahora el run muestra el código de salida y los errores reales (p. ej. `Permiso denegado` en un archivo), sin el ruido habitual de tar y ssh y con un tope de largo.
+
 ## [1.2.1] - 2026-12-02
 
 ### Corrige
@@ -41,6 +46,7 @@ Primera versión pública.
 - API v1 con Sanctum (dashboard, jobs, runs y logs).
 - Imagen Docker `ghcr.io/tonyslabs/bakman` (`linux/amd64`, `linux/arm64`) y `docker-compose.yml` genérico: usa tu propia MariaDB/MySQL y Redis.
 
+[1.2.2]: https://github.com/tonyslabs/bakman/releases/tag/v1.2.2
 [1.2.1]: https://github.com/tonyslabs/bakman/releases/tag/v1.2.1
 [1.2.0]: https://github.com/tonyslabs/bakman/releases/tag/v1.2.0
 [1.1.0]: https://github.com/tonyslabs/bakman/releases/tag/v1.1.0
